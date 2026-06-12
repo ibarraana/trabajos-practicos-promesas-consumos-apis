@@ -1,9 +1,11 @@
 // Funcion cno then() y catch() para manejar promesas
 
-// Las cosas la extraje de la guia como ayuda, la misma pagina de JSONPlaceHolder da una guia informativa
+// Profe: Las cosas la extraje de la guia como ayuda, la misma pagina del servidor de JSONPlaceHolder 
+// da una guia informativa
 // Dejo el link aqui: https://jsonplaceholder.typicode.com/guide/
 
 function obtenerUsuarios() {
+    
     return fetch('https://jsonplaceholder.typicode.com/users')
     .then((response) => {
 
@@ -13,7 +15,12 @@ function obtenerUsuarios() {
         return response.json()
     })
     .then((json) => {
-        let devolucion = json.map((usuarios) => usuarios.name).join(', ')
+        let devolucion = ""
+
+        for(const usuario of json) {
+            devolucion += usuario.name + "\n"
+        }
+
         return devolucion     
     })
     .catch((error) => {
